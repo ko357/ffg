@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تهنئة بالقبول في Nile Code</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            /* إضافة تدرج لوني خفيف للخلفية لجعلها أكثر حيوية */
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+        }
+        /* تهيئة الألوان لتعكس اسم "النيل" (أزرق عميق وفيروزي) */
+        .text-nile-deep { color: #020336; } /* أزرق أغمق للتركيز */
+        .bg-nile-accent { background-color: #00b4d8; }
+        .text-nile-accent { color: #00b4d8; }
+
+        /* تأثير البرمجة الخفي على البطاقة */
+        .code-card {
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(2, 3, 54, 0.1);
+        }
+        .code-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background-image: radial-gradient(#00b4d830 0.5px, transparent 0.5px);
+            background-size: 15px 15px;
+            opacity: 0.6;
+        }
+
+        /* تصميم زر الخطوات التالية */
+        .welcome-button {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 6px 20px rgba(0, 180, 216, 0.4); 
+        }
+        .welcome-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.6);
+            background-color: #0096c7;
+        }
+        
+        /* حركة بسيطة للأيقونة */
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-icon {
+            animation: pulse-icon 2s infinite ease-in-out;
+        }
+
+        /* تنسيق حقل الإدخال */
+        .input-field {
+            border-color: #00b4d8;
+            box-shadow: 0 2px 5px rgba(0, 180, 216, 0.1);
+        }
+        .input-field:focus {
+            ring-color: #00b4d8;
+            border-color: #0096c7;
+        }
+
+        /* تنسيق مربع الرسالة (Modal) */
+        .message-box {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+            transform: translateY(-20px);
+        }
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+  </style>
+
+  
+</head>
+<body>
+  <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- إعداد خط Cairo ودعم اللغة العربية -->
+    
+    
+
+
+
+    <!-- مربع الرسالة المخصص (ALERT REPLACEMENT) -->
+    <div id="message_box" class="fixed top-0 left-0 right-0 z-50 p-4 opacity-0 pointer-events-none message-box">
+        <div id="message_content" class="max-w-md mx-auto bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl shadow-lg flex justify-between items-center" role="alert">
+            <span id="message_text"></span>
+            <button onclick="document.getElementById('message_box').classList.remove('show'); document.getElementById('message_box').classList.add('pointer-events-none');" class="text-red-700 font-bold text-lg leading-none hover:text-red-900">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <div id="login_page" class="w-full max-w-sm">
+        <div class="code-card rounded-3xl p-8 sm:p-10 text-center border-t-8 border-accent-cyan">
+            <div class="mb-6">
+                <span class="text-4xl font-extrabold text-primary-dark tracking-tight">
+                    Nile <span class="text-accent-cyan">Code</span>
+                </span>
+            </div>
+            
+            <h1 class="text-2xl font-bold text-primary-dark mb-6">
+                الوصول إلى النتيجة
+            </h1>
+
+            <div class="space-y-4 text-right">
+                <div>
+                    <label for="name_input" class="block text-sm font-medium text-gray-700 mb-1">الاسم الكامل:</label>
+                    <input type="text" id="name_input" placeholder="أدخل اسمك الكامل هنا" class="input-field w-full px-4 py-3 border-2 rounded-xl text-lg focus:ring-4 focus:ring-opacity-20 transition duration-300" required>
+                </div>
+                <div>
+                    <label for="password_input" class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور:</label>
+                    <input type="password" id="password_input" placeholder="كلمة المرور" class="input-field w-full px-4 py-3 border-2 rounded-xl text-lg focus:ring-4 focus:ring-opacity-20 transition duration-300" required>
+                </div>
+            </div>
+
+            <button onclick="handleLogin()" class="welcome-button mt-8 inline-block bg-accent-cyan text-white font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider focus:outline-none focus:ring-4 focus:ring-accent-cyan focus:ring-opacity-50 w-full">
+                الوصول إلى النتيجة
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. شاشة التهنئة (مخفية بشكل مبدئي) -->
+    <!-- تم تغيير max-w-xl إلى max-w-md ليناسب الجوال بشكل أفضل -->
+    <div id="congratulations_page" class="hidden w-full max-w-md sm:max-w-xl">
+        <div class="code-card rounded-3xl shadow-2xl p-8 sm:p-12 text-center border-t-8 border-accent-cyan transform hover:shadow-3xl transition duration-500">
+            <div class="mb-8">
+                <span class="text-5xl font-extrabold text-primary-dark tracking-tight">
+                    Nile <span class="text-accent-cyan">Code</span>
+                </span>
+            </div>
+            <div class="mb-10">
+                <svg class="w-20 h-20 sm:w-24 sm:h-24 mx-auto text-accent-cyan animate-pulse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 13 L5 15 L7 17 M17 13 L19 15 L17 17 M10 9 L14 21"/>
+                </svg>
+            </div>
+            <!-- تم تعديل حجم الخط ليتناسب مع الجوال -->
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-primary-dark mb-2">
+                مرحباً بك في الفريق!
+            </h1>
+            <h2 class="text-2xl sm:text-4xl font-bold text-accent-cyan mb-4">
+                عبدالرحمن محمود أحمد محمد
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-500 mb-8">
+                (المعروف بـ عبدالرحمن كردي)
+            </p>
+            <!-- تم تعديل حجم الخط والـ padding ليتناسب مع الجوال -->
+            <p class="text-base sm:text-xl text-gray-700 mb-10 leading-relaxed p-4 bg-light-bg rounded-xl border-b-2 border-accent-cyan/50 italic">
+                <span class="font-extrabold text-primary-dark block mb-2 text-xl sm:text-2xl">لقد تم "نشرك" بنجاح!</span>
+                نحن متحمسون جداً لإطلاق **مهمتك** الجديدة كأحد أعضاء فريق التطوير. مهاراتك في **معمارية النظام** و**حل المشكلات** هي بالضبط ما نحتاجه لتعزيز **ابتكارنا التقني**. نبارك لك هذا الانضمام وننتظر بشغف رؤية بصمتك الكودية في مشاريعنا.
+            </p>
+            <a href="#" class="welcome-button inline-block bg-accent-cyan text-white font-bold py-3 px-8 sm:py-4 sm:px-10 rounded-full text-lg sm:text-xl uppercase tracking-wider focus:outline-none focus:ring-4 focus:ring-accent-cyan focus:ring-opacity-50">
+                انتقل إلى صفحة الإعداد
+            </a>
+            <div class="mt-8 sm:mt-12 pt-4 sm:pt-6 border-t border-gray-100">
+                <p class="text-primary-dark text-md sm:text-lg font-bold">
+                    استعد للكتابة... والمستقبل!
+                </p>
+                <p class="text-gray-500 text-sm sm:text-md mt-1">
+                    فريق التوظيف والتطوير التقني في Nile Code
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript للتحقق من بيانات الدخول -->
+
+  <script>
+    tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#020336', 
+                        'accent-cyan': '#00b4d8', 
+                        'light-bg': '#f7f9fc',
+                    }
+                }
+            }
+        }
+
+// تم إلغاء الحاجة لاسم وكلمة مرور محددين (Expected)
+        // const EXPECTED_NAME = "عبدالرحمن محمود أحمد محمد";
+        // const EXPECTED_PASSWORD = "nilecode2025"; 
+
+        /**
+         * تعرض رسالة خطأ مخصصة بدلاً من alert().
+         * @param {string} message - نص الرسالة.
+         */
+        function showMessage(message) {
+            const msgBox = document.getElementById('message_box');
+            const msgText = document.getElementById('message_text');
+            
+            msgText.textContent = message;
+            msgBox.classList.remove('pointer-events-none');
+            msgBox.classList.add('show');
+            
+            // إخفاء الرسالة تلقائياً بعد 4 ثوانٍ
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+                msgBox.classList.add('pointer-events-none');
+            }, 4000);
+        }
+
+        /**
+         * تتحقق من بيانات الدخول المدخلة.
+         */
+        function handleLogin() {
+            const nameInput = document.getElementById('name_input').value.trim();
+            const passwordInput = document.getElementById('password_input').value.trim();
+            
+            // المنطق الجديد: يكفي أن يكون كلا الحقلين غير فارغين للمتابعة
+            if (nameInput !== "" && passwordInput !== "") {
+                // النجاح في تسجيل الدخول
+                document.getElementById('login_page').classList.add('hidden');
+                document.getElementById('congratulations_page').classList.remove('hidden');
+            } else {
+                // فشل تسجيل الدخول: في حال ترك أحد الحقول فارغاً
+                showMessage("الرجاء إدخال الاسم وكلمة المرور للمتابعة.");
+            }
+        }
+  </script>
+</body>
+</html>
